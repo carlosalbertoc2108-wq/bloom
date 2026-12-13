@@ -11,3 +11,21 @@
 
 .product-create{margin:0 0 18px}.product-toggle{display:inline-flex;align-items:center;gap:8px;padding:0 16px;margin:0}.product-form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:12px}.product-form-heading strong,.product-form-heading span{display:block}.product-form-heading strong{font-size:13px;color:var(--brown)}.product-form-heading span{font-size:10px;color:var(--muted);margin-top:4px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}.form-grid label{display:grid;gap:6px;font-size:10px;color:#6d5b50;font-weight:600}.form-grid input,.form-grid select{height:39px;border:1px solid var(--line);border-radius:7px;padding:0 10px;background:#fff;color:var(--brown);font-size:11px;outline:none}.form-grid input:focus,.form-grid select:focus{border-color:var(--soft);box-shadow:0 0 0 3px #e8d5c833}.wide-field{grid-column:1/-1}.product-form-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.product-form-actions>span{font-size:10px;color:var(--muted);line-height:1.5}.product-form-actions .primary-button{display:inline-flex;align-items:center;gap:8px;padding:0 16px;margin:0;white-space:nowrap}
 @media(max-width:700px){.form-grid{grid-template-columns:1fr}.wide-field{grid-column:auto}.product-form-actions{align-items:stretch;flex-direction:column}.product-form-actions .primary-button{justify-content:center}}
+
+
+/* BLOOM MB — marca-d'água de fundo */
+.shell{position:relative;isolation:isolate;background:transparent}
+.shell::before{
+  content:"";position:fixed;z-index:-1;pointer-events:none;
+  width:min(54vw,620px);height:min(54vw,620px);left:calc(50% + 124px);top:52%;
+  transform:translate(-50%,-50%);opacity:.075;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 420'%3E%3Cg fill='none' stroke='%23351c13' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M260 90c-23-18-47-2-40 20-25-2-32 22-11 35-17 18 0 38 24 29 8 23 35 22 43 0 24 9 41-11 24-29 21-13 14-37-11-35 7-22-17-38-40-20Z'/%3E%3Cpath d='M260 90c-8 25-9 51 0 84m-51-29c17 5 34 8 51 8 17 0 34-3 51-8m-74 31c15-10 31-15 47-15 16 0 32 5 47 15M260 174c-5 30-17 51-37 68m37-68c5 30 17 51 37 68m-37-32c-22-3-37-14-49-30m49 30c22-3 37-14 49-30'/%3E%3C/g%3E%3Ctext x='260' y='300' text-anchor='middle' fill='%23351c13' font-family='Georgia,serif' font-size='112' letter-spacing='9'%3EBLOOM%3C/text%3E%3Ctext x='260' y='372' text-anchor='middle' fill='%23a58a75' font-family='Georgia,serif' font-size='58' letter-spacing='24'%3EMB%3C/text%3E%3C/svg%3E");
+}
+.login-page{position:relative;isolation:isolate;overflow:hidden}
+.login-page::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;
+  opacity:.09;background-repeat:no-repeat;background-position:center;background-size:min(72vw,620px);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 420'%3E%3Cg fill='none' stroke='%23351c13' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M260 90c-23-18-47-2-40 20-25-2-32 22-11 35-17 18 0 38 24 29 8 23 35 22 43 0 24 9 41-11 24-29 21-13 14-37-11-35 7-22-17-38-40-20Z'/%3E%3Cpath d='M260 90c-8 25-9 51 0 84m-51-29c17 5 34 8 51 8 17 0 34-3 51-8m-74 31c15-10 31-15 47-15 16 0 32 5 47 15M260 174c-5 30-17 51-37 68m37-68c5 30 17 51 37 68m-37-32c-22-3-37-14-49-30m49 30c22-3 37-14 49-30'/%3E%3C/g%3E%3Ctext x='260' y='300' text-anchor='middle' fill='%23351c13' font-family='Georgia,serif' font-size='112' letter-spacing='9'%3EBLOOM%3C/text%3E%3Ctext x='260' y='372' text-anchor='middle' fill='%23a58a75' font-family='Georgia,serif' font-size='58' letter-spacing='24'%3EMB%3C/text%3E%3C/svg%3E");
+}
+.login-card{position:relative;z-index:1}
