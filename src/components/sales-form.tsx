@@ -33,7 +33,9 @@ export function SalesForm({ products, customers, initialCashId }: { products: Sa
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
   const [receiptId, setReceiptId] = useState<number | null>(null);
-  const total = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.quantity, 0), [cart]);\n  const selectedCustomer = customers.find(c => String(c.id) === customerId);\n  const creditAvailable = selectedCustomer ? Math.max(0, selectedCustomer.limite_crediario_centavos - selectedCustomer.utilizado) : 0;
+  const total = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.quantity, 0), [cart]);
+  const selectedCustomer = customers.find(c => String(c.id) === customerId);
+  const creditAvailable = selectedCustomer ? Math.max(0, selectedCustomer.limite_crediario_centavos - selectedCustomer.utilizado) : 0;
 
   function addByCode(raw: string) {
     const normalized = raw.trim().toUpperCase();
@@ -81,7 +83,8 @@ export function SalesForm({ products, customers, initialCashId }: { products: Sa
     if (!cashId) { setMessage("Abra o caixa antes de vender."); return; }
     if (!cart.length) { setMessage("Adicione pelo menos um produto à venda."); return; }
     const isCredit = method === "crediario";
-    if (isCredit && !customerId) { setMessage("Selecione o cliente para registrar o crediário."); return; }\n    if (isCredit && total > creditAvailable) { setMessage("A venda ultrapassa o limite disponível deste cliente."); return; }
+    if (isCredit && !customerId) { setMessage("Selecione o cliente para registrar o crediário."); return; }
+    if (isCredit && total > creditAvailable) { setMessage("A venda ultrapassa o limite disponível deste cliente."); return; }
     setBusy(true); setMessage(""); setSuccess(false);
     try {
       const supabase = createClient();
