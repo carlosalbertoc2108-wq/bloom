@@ -2,13 +2,14 @@ import { AppShell } from "@/components/app-shell";
 import { createClient } from "@/lib/supabase/server";
 import { formatBRL, formatInteger } from "@/lib/money";
 import { Package, AlertTriangle } from "lucide-react";
+import { ProductForm } from "@/components/product-form";
 
 export default async function InventoryPage() {
   const supabase = await createClient();
   const [{data: products,error:productError},{data: variations,error:variationError},{data: categories}] = await Promise.all([
     supabase.from("produtos").select("id,nome,sku,preco_custo_centavos,preco_venda_centavos,ativo,categoria_id").eq("ativo",1).order("nome"),
     supabase.from("variacoes").select("id,produto_id,nome,sku,tamanho,cor,estoque_atual,estoque_minimo,custo_centavos,preco_centavos").eq("ativo",1).order("id"),
-    supabase.from("categorias").select("id,nome").order("nome")
+    supabase.from("categorias").select("id,nome,codigo").order("nome")
   ]);
   const categoryMap = new Map((categories??[]).map(c=>[c.id,c.nome]));
   const productMap = new Map((products??[]).map(p=>[p.id,p]));
@@ -16,6 +17,7 @@ export default async function InventoryPage() {
   const totalUnits = (variations??[]).reduce((n,v)=>n+v.estoque_atual,0);
   const totalCost = (variations??[]).reduce((n,v)=>n+v.estoque_atual*v.custo_centavos,0);
   return <AppShell active="Estoque"><div className="page-heading"><div><div className="eyebrow">PRODUTOS E OPERAÇÃO</div><h1>Estoque</h1><p>Produtos, variações e disponibilidade registrados no banco.</p></div></div>
+    <ProductForm categories={categories??[]}/>
     {(productError||variationError)&&<div className="inline-warning"><AlertTriangle size={17}/> Não foi possível consultar todos os dados: {productError?.message??variationError?.message}</div>}
     <div className="metrics-grid"><article className="metric-card"><div className="metric-top">Produtos ativos</div><div className="metric-value">{formatInteger(products?.length)}</div><div className="metric-note">Cadastros ativos</div></article><article className="metric-card"><div className="metric-top">Unidades disponíveis</div><div className="metric-value">{formatInteger(totalUnits)}</div><div className="metric-note">Soma das variações</div></article><article className="metric-card"><div className="metric-top">Custo do estoque</div><div className="metric-value">{formatBRL(totalCost)}</div><div className="metric-note">Custo registrado por variação</div></article><article className="metric-card"><div className="metric-top">Estoque baixo</div><div className="metric-value">{formatInteger(low.length)}</div><div className="metric-note">Variações no mínimo ou abaixo</div></article></div>
     <article className="panel" style={{marginTop:18}}><div className="panel-heading"><div><h3>Produtos cadastrados</h3><p>Informações atuais do banco de dados</p></div><span className="subtle-tag">{products?.length??0} produtos</span></div>
