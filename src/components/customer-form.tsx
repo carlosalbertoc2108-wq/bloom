@@ -6,7 +6,7 @@ import { Save, UserPlus } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 function toCents(value: string) {
-  const n = Number(value.trim().replace(/\\./g, "").replace(",", "."));
+  const n = Number(value.trim().replace(/\./g, "").replace(",", "."));
   if (!Number.isFinite(n) || n < 0) throw new Error("Informe um limite válido.");
   return Math.round(n * 100);
 }
