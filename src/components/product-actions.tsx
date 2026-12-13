@@ -13,7 +13,6 @@ function cents(value:string) {
   if(!Number.isFinite(n)||n<0) throw new Error("Informe um valor válido.");
   return Math.round(n*100);
 }
-function brl(value:number) { return (value/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
 
 export function ProductActions({product,variations,categories}:{product:Product;variations:Variation[];categories:Category[]}) {
   const router=useRouter();
@@ -33,15 +32,22 @@ export function ProductActions({product,variations,categories}:{product:Product;
     if(!name.trim()) {setMessage("Informe o nome do produto.");return;}
     setBusy(true);setMessage("");
     try {
-      const supabase=createClient();
-      const {error}=await supabase.from("produtos").update({nome:name.trim(),descricao:description.trim()||null,categoria_id:category?Number(category):null}).eq("id",product.id);
-      if(error) throw error;
-      for(const item of items) {
+      const prepared=items.map(item=>{
         const minimum=Number(item.minimum);
         if(!Number.isInteger(minimum)||minimum<0) throw new Error("O estoque mínimo deve ser um número inteiro não negativo.");
+        return {...item,minimum,costCents:cents(item.cost),priceCents:cents(item.price)};
+      });
+      const supabase=createClient();
+      const first=prepared[0];
+      const {error}=await supabase.from("produtos").update({
+        nome:name.trim(),descricao:description.trim()||null,categoria_id:category?Number(category):null,
+        ...(first?{preco_custo_centavos:first.costCents,preco_venda_centavos:first.priceCents}:{})
+      }).eq("id",product.id);
+      if(error) throw error;
+      for(const item of prepared) {
         const {error:variationError}=await supabase.from("variacoes").update({
           tamanho:item.size.trim(),cor:item.color.trim(),sku:item.sku.trim()||null,
-          estoque_minimo:minimum,custo_centavos:cents(item.cost),preco_centavos:cents(item.price)
+          estoque_minimo:item.minimum,custo_centavos:item.costCents,preco_centavos:item.priceCents
         }).eq("id",item.id).eq("produto_id",product.id);
         if(variationError) throw variationError;
       }
