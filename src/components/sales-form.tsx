@@ -4,7 +4,7 @@ import { FormEvent, useCallback, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BarcodeScanner } from "@/components/barcode-scanner";
 import { createClient } from "@/lib/supabase/client";
-import { Plus, ShoppingCart, Trash2, Wallet, CheckCircle2 } from "lucide-react";
+import { Plus, ShoppingCart, Trash2, Wallet, CheckCircle2, FileText } from "lucide-react";
 
 type SaleProduct = { id: number; productId: number; name: string; variation: string; sku: string; stock: number; price: number };
 type Customer = { id: number; nome: string };
@@ -31,7 +31,7 @@ export function SalesForm({ products, customers, initialCashId }: { products: Sa
   const [firstDue, setFirstDue] = useState(new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10));
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [success, setSuccess] = useState(false);
+  const [success, setSuccess] = useState(false);\n  const [receiptId, setReceiptId] = useState<number | null>(null);
   const total = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.quantity, 0), [cart]);
 
   function addByCode(raw: string) {
@@ -137,7 +137,7 @@ export function SalesForm({ products, customers, initialCashId }: { products: Sa
           {method === "crediario" && <><label>Número de parcelas<select value={installments} onChange={e => setInstallments(e.target.value)}>{Array.from({ length: 24 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}x</option>)}</select></label><label>Primeiro vencimento<input type="date" required value={firstDue} onChange={e => setFirstDue(e.target.value)} /></label></>}
         </div>
         {method === "crediario" && <p className="muted-paragraph">O valor total será lançado no crediário do cliente, dividido em parcelas mensais iguais.</p>}
-        {message && <p className={success ? "form-message success-message" : "form-message"} role="status">{success && <CheckCircle2 size={16}/>} {message}</p>}
+        {message && <p className={success ? "form-message success-message" : "form-message"} role="status">{success && <CheckCircle2 size={16}/>} {message}</p>}\n        {success && receiptId && <a className="primary-button no-print" href={\`/vendas/\${receiptId}/comprovante\`} target="_blank" rel="noreferrer"><FileText size={16}/> Baixar comprovante para troca</a>}
         <div className="product-form-actions"><span>O estoque será baixado automaticamente ao concluir a venda.</span><button className="primary-button" type="submit" disabled={busy || !cart.length}>{busy ? "Processando..." : method === "crediario" ? "Concluir e gerar crediário" : "Finalizar venda"}</button></div>
       </article>
     </form>}
