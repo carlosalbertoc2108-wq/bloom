@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { formatBRL, formatInteger } from "@/lib/money";
 import { Package, AlertTriangle } from "lucide-react";
 import { ProductForm } from "@/components/product-form";
+import { SkuBarcode } from "@/components/sku-barcode";
 
 export default async function InventoryPage() {
   const supabase = await createClient();
@@ -23,6 +24,7 @@ export default async function InventoryPage() {
     <article className="panel" style={{marginTop:18}}><div className="panel-heading"><div><h3>Produtos cadastrados</h3><p>Informações atuais do banco de dados</p></div><span className="subtle-tag">{products?.length??0} produtos</span></div>
       {products?.length ? <div className="table-wrap"><table className="data-table"><thead><tr><th>Produto</th><th>Categoria</th><th>SKU</th><th>Variações</th><th>Unidades</th><th>Preço</th></tr></thead><tbody>{products.map(p=>{const vs=(variations??[]).filter(v=>v.produto_id===p.id);return <tr key={p.id}><td><strong>{p.nome}</strong></td><td>{categoryMap.get(p.categoria_id)??"—"}</td><td>{p.sku??"—"}</td><td>{vs.length}</td><td>{vs.reduce((n,v)=>n+v.estoque_atual,0)}</td><td>{formatBRL(p.preco_venda_centavos)}</td></tr>})}</tbody></table></div>:<div className="empty-chart"><div className="empty-icon"><Package size={24}/></div><strong>Nenhum produto cadastrado</strong><span>O banco ainda não possui produtos ativos. O cadastro será habilitado na próxima etapa de implementação.</span></div>}
     </article>
+    <article className="panel" style={{marginTop:16}}><div className="panel-heading"><div><h3>Etiquetas de código de barras</h3><p>Use o SKU de cada variação para imprimir e identificar os produtos na leitura pela câmera.</p></div></div>{(variations??[]).length?<div className="table-wrap"><table className="data-table"><thead><tr><th>Produto</th><th>Variação</th><th>SKU / Código</th><th>Etiqueta</th></tr></thead><tbody>{(variations??[]).map(v=><tr key={v.id}><td>{productMap.get(v.produto_id)?.nome??"Produto"}</td><td>{[v.tamanho,v.cor].filter(Boolean).join(" · ")||v.nome}</td><td><strong>{v.sku??"—"}</strong></td><td>{v.sku?<SkuBarcode value={v.sku}/>: "—"}</td></tr>)}</tbody></table></div>:<p className="muted-paragraph">Cadastre variações para gerar as etiquetas.</p>}</article>
     <article className="panel" style={{marginTop:16}}><div className="panel-heading"><div><h3>Variações com atenção</h3><p>Itens no estoque mínimo ou abaixo dele</p></div></div>{low.length?<div className="table-wrap"><table className="data-table"><thead><tr><th>Produto</th><th>Variação</th><th>SKU</th><th>Disponível</th><th>Mínimo</th></tr></thead><tbody>{low.map(v=><tr key={v.id}><td>{productMap.get(v.produto_id)?.nome??"Produto"}</td><td>{[v.tamanho,v.cor].filter(Boolean).join(" · ")||v.nome}</td><td>{v.sku??"—"}</td><td>{v.estoque_atual}</td><td>{v.estoque_minimo}</td></tr>)}</tbody></table></div>:<p className="muted-paragraph">Nenhuma variação em nível crítico.</p>}</article>
   </AppShell>;
 }
