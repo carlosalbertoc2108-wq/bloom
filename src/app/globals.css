@@ -94,3 +94,16 @@
   .label-sheet { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .receipt-document { padding:18px; }
 }
+
+
+.product-actions { min-width:150px; }
+.product-action-buttons { display:flex; align-items:center; gap:4px; }
+.product-edit-panel { position:relative; z-index:2; width:min(720px,80vw); min-width:320px; padding:16px; margin-top:8px; border:1px solid var(--border,#e8dfd9); border-radius:12px; background:var(--surface,#fff); box-shadow:0 8px 28px rgba(45,30,22,.12); }
+.product-edit-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.product-edit-variation { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:12px 0; margin:10px 0; border-top:1px solid var(--border,#e8dfd9); }
+.product-edit-variation label { display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:600; }
+.product-edit-variation input { width:100%; min-width:0; }
+@media (max-width:700px) {
+  .product-edit-panel { position:fixed; inset:8vh 3vw auto; width:94vw; max-height:84vh; overflow:auto; }
+  .product-edit-variation { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
