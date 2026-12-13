@@ -32,3 +32,24 @@
 
 /* Keep the login watermark above its gradient and below the card. */
 .login-page::before{z-index:0}
+
+
+/* Scanner, etiquetas de SKU e ponto de venda */
+.scanner-panel { display:flex; flex-direction:column; align-items:flex-start; gap:12px; margin:12px 0; }
+.barcode-video { display:block; width:100%; max-width:520px; max-height:320px; object-fit:cover; border-radius:14px; background:#211b18; }
+.scan-entry { display:flex; flex-direction:column; gap:8px; margin-top:16px; }
+.scan-entry label { font-size:13px; font-weight:600; color:var(--text, #51433c); }
+.scan-input-row { display:flex; gap:10px; }
+.scan-input-row input { flex:1; min-width:0; }
+.sales-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.sales-total { display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border, #e8dfd9); margin-top:18px; padding-top:16px; font-size:15px; }
+.sales-total strong { font-size:24px; color:var(--brown, #684b3d); }
+.sku-barcode { width:150px; max-width:100%; height:auto; display:block; color:#211b18; }
+.icon-button { border:0; background:transparent; color:#8a5148; padding:8px; cursor:pointer; border-radius:8px; }
+.icon-button:hover { background:#f5eae6; }
+.success-message { color:#26734d; display:flex; align-items:center; gap:6px; }
+@media (max-width: 640px) {
+  .scan-input-row { flex-direction:column; }
+  .scan-input-row .primary-button { width:100%; justify-content:center; }
+  .sales-total strong { font-size:21px; }
+}
