@@ -7,7 +7,7 @@ const patterns: Record<string, string> = {\n  "*":"nwnnwnwnn",
   F:"nnwnwwnnn",G:"nnnnnwwnw",H:"wnnnnwwnn",I:"nnwnnwwnn",J:"nnnnwwwnn",
   K:"wnnnnnnww",L:"nnwnnnnww",M:"wnwnnnnwn",N:"nnnnwnnww",O:"wnnnwnnwn",
   P:"nnwnwnnwn",Q:"nnnnnnwwn",R:"wnnnnnwnw",S:"nnwnnnwnw",T:"nnnnwnwnw",
-  U:"wwnnnnnnw",V:"nwwnnnnnw",W:"wwwnnnnnn",X:"nwnnwnnnw",Y:"wwn nwnnnn".replace(/ /g,""),Z:"nwwnwnnnn",
+  U:"wwnnnnnnw",V:"nwwnnnnnw",W:"wwwnnnnnn",X:"nwnnwnnnw",Y:"wwnnwnnnnn",Z:"nwwnwnnnn",
   "-":"nwnnnnwnw",".":"wwnnnwnnn"
 };
 
