@@ -2,6 +2,7 @@ import { AppShell } from "@/components/app-shell";
 import { createClient } from "@/lib/supabase/server";
 import { formatBRL, formatInteger } from "@/lib/money";
 import { CreditCard } from "lucide-react";
+import Link from "next/link";
 
 export default async function CreditPage(){
  const supabase=await createClient();
@@ -13,7 +14,7 @@ export default async function CreditPage(){
  const open=rows.filter(x=>!["quitada","cancelada"].includes(x.situacao));
  const overdue=rows.filter(x=>x.situacao==="atrasada");
  const total=open.reduce((n,x)=>n+x.saldo_centavos,0);
- return <AppShell active="Crediários"><div className="page-heading"><div><div className="eyebrow">CLIENTES E PARCELAS</div><h1>Crediários</h1><p>Acompanhe os saldos, vencimentos e recebimentos do crediário próprio.</p></div></div>
+ return <AppShell active="Crediários"><div className="page-heading"><div><div className="eyebrow">CLIENTES E PARCELAS</div><h1>Crediários</h1><p>Acompanhe os saldos, vencimentos e recebimentos do crediário próprio.</p></div><Link href="/vendas" className="primary-button">Nova venda / crediário</Link></div>
  {error&&<div className="inline-warning">Não foi possível carregar as parcelas: {error.message}</div>}
  <div className="metrics-grid"><article className="metric-card"><div className="metric-top">Clientes cadastrados</div><div className="metric-value">{formatInteger(clients?.length)}</div><div className="metric-note">Base de clientes</div></article><article className="metric-card"><div className="metric-top">Parcelas em aberto</div><div className="metric-value">{formatInteger(open.length)}</div><div className="metric-note">Pendentes ou parciais</div></article><article className="metric-card"><div className="metric-top">Saldo a receber</div><div className="metric-value">{formatBRL(total)}</div><div className="metric-note">Saldo de parcelas abertas</div></article><article className="metric-card"><div className="metric-top">Parcelas atrasadas</div><div className="metric-value">{formatInteger(overdue.length)}</div><div className="metric-note">Exigem acompanhamento</div></article></div>
  <article className="panel" style={{marginTop:18}}><div className="panel-heading"><div><h3>Parcelas e vencimentos</h3><p>Dados vinculados aos crediários e clientes</p></div><span className="subtle-tag">{rows.length} registros</span></div>
