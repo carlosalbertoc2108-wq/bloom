@@ -53,3 +53,44 @@
   .scan-input-row .primary-button { width:100%; justify-content:center; }
   .sales-total strong { font-size:21px; }
 }
+
+
+/* Impressão de etiquetas e comprovantes */
+.label-sheet { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.product-label { min-height:150px; padding:12px; border:1px dashed #b9aaa0; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; break-inside:avoid; color:#211b18; background:#fff; }
+.label-brand { font-size:11px; letter-spacing:2px; }
+.label-name { font-size:12px; font-weight:700; }
+.label-variant,.label-sku { font-size:10px; }
+.product-label .sku-barcode { width:170px; max-width:100%; height:45px; }
+.label-price { font-size:12px; font-weight:700; }
+.receipt-document { max-width:820px; margin:0 auto; padding:34px; background:#fff; color:#2c2521; border:1px solid #e6ddd6; border-radius:12px; }
+.receipt-header { text-align:center; border-bottom:1px solid #e6ddd6; padding-bottom:20px; margin-bottom:20px; }
+.receipt-brand { font-size:22px; font-weight:800; letter-spacing:5px; }
+.receipt-header h2 { font-size:20px; margin:12px 0 6px; }
+.receipt-header p,.receipt-footer p { font-size:12px; color:#746960; }
+.receipt-meta { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding:14px 0; border-bottom:1px solid #e6ddd6; }
+.receipt-meta div,.receipt-totals div { display:flex; flex-direction:column; gap:4px; }
+.receipt-meta span,.receipt-totals span { font-size:11px; color:#746960; }
+.receipt-document section { margin-top:20px; }
+.receipt-document h3 { font-size:14px; margin-bottom:10px; }
+.receipt-customer p { margin:3px 0; font-size:13px; }
+.receipt-table { width:100%; }
+.receipt-totals { margin:20px 0 0 auto; max-width:300px; display:grid; gap:12px; }
+.receipt-grand-total { border-top:1px solid #d8ccc4; padding-top:12px; }
+.receipt-grand-total strong { font-size:20px; }
+.receipt-footer { margin-top:28px; padding-top:16px; border-top:1px solid #e6ddd6; font-size:12px; }
+@media print {
+  @page { size:A4; margin:10mm; }
+  body { background:#fff !important; color:#000 !important; }
+  .no-print, nav, aside, header[role="banner"], .app-sidebar, .sidebar, .topbar { display:none !important; }
+  main, .app-main, .app-content { margin:0 !important; padding:0 !important; width:100% !important; max-width:none !important; }
+  .label-sheet { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5mm; }
+  .product-label { border:1px dashed #888; border-radius:0; min-height:38mm; }
+  .receipt-document { max-width:none; margin:0; padding:0; border:0; border-radius:0; }
+  .receipt-table { font-size:11px; }
+  * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+}
+@media (max-width: 700px) {
+  .label-sheet { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .receipt-document { padding:18px; }
+}
