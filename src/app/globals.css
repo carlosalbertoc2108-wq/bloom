@@ -29,3 +29,6 @@
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 420'%3E%3Cg fill='none' stroke='%23351c13' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M260 90c-23-18-47-2-40 20-25-2-32 22-11 35-17 18 0 38 24 29 8 23 35 22 43 0 24 9 41-11 24-29 21-13 14-37-11-35 7-22-17-38-40-20Z'/%3E%3Cpath d='M260 90c-8 25-9 51 0 84m-51-29c17 5 34 8 51 8 17 0 34-3 51-8m-74 31c15-10 31-15 47-15 16 0 32 5 47 15M260 174c-5 30-17 51-37 68m37-68c5 30 17 51 37 68m-37-32c-22-3-37-14-49-30m49 30c22-3 37-14 49-30'/%3E%3C/g%3E%3Ctext x='260' y='300' text-anchor='middle' fill='%23351c13' font-family='Georgia,serif' font-size='112' letter-spacing='9'%3EBLOOM%3C/text%3E%3Ctext x='260' y='372' text-anchor='middle' fill='%23a58a75' font-family='Georgia,serif' font-size='58' letter-spacing='24'%3EMB%3C/text%3E%3C/svg%3E");
 }
 .login-card{position:relative;z-index:1}
+
+/* Keep the login watermark above its gradient and below the card. */
+.login-page::before{z-index:0}
