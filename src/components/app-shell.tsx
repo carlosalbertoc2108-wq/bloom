@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CreditCard, LayoutDashboard, LogOut, Package, Wallet } from "lucide-react";
+import { CreditCard, LayoutDashboard, LogOut, Package, Wallet, Users, ScanBarcode } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 const items = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Estoque", href: "/estoque", icon: Package },
+  { label: "Vendas", href: "/vendas", icon: ScanBarcode },
+  { label: "Clientes", href: "/clientes", icon: Users },
   { label: "Financeiro", href: "/financeiro", icon: Wallet },
   { label: "Crediários", href: "/crediarios", icon: CreditCard },
 ];
